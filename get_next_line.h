@@ -6,7 +6,7 @@
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/24 19:17:25 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/11/27 17:45:07 by mboulagh         ###   ########.fr       */
+/*   Updated: 2024/12/04 12:34:11 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,15 @@
 #include <sys/uio.h>
 #include <fcntl.h>
 #include <errno.h>
-// #include <sys/limits.h>
 
-size_t ft_strlen(char *ptr, char c);
-char *ft_strndup(char *s1, size_t n);
-char *ft_strchr1(char *ptr);
-char	*ft_strjoin(char  *s1, char *s2);
-
-
+// char *read_join(int fd, char *remain);
+// char *get_line(char *remain);
+// char *new_remain(char *remain);
+char *get_next_line(int fd);
+size_t ft_strlen(char *ptr);
+char *ft_strchr(char *ptr, char c);
+char *ft_strdup(char *ptr);
+char *ft_strjoin(char *remain,char *buffer);
 
 #ifndef BUFFER_SIZE
 #define BUFFER_SIZE 10
