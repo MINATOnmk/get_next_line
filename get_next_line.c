@@ -5,192 +5,113 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/03 10:21:46 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/12/04 14:27:54 by mboulagh         ###   ########.fr       */
+/*   Created: 2024/12/01 00:32:13 by mboulagh          #+#    #+#             */
+/*   Updated: 2024/12/08 16:46:27 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char*read_join(int fd, char *remain)
-{   
-	char *buffer;
-	int byte;
-	  
-	buffer = malloc((BUFFER_SIZE + 1) * sizeof(char));
-	if (!buffer)
-		return(free(remain),remain = NULL, NULL);
-	byte = 1;
-	while(byte > 0 && ft_strchr(remain,'\n') == 0)
-	{
-		byte = read(fd,buffer,BUFFER_SIZE);
+char	*ft_read_file(int fd, char	*remain)
+{
+	char	*buffer;
+	int		byte_read;
 
-		buffer[byte] = '\0';
-		if (byte == -1)
-			return(free(remain),free(buffer),NULL);
-		remain = ft_strjoin(remain,buffer);
+	buffer = (char *)malloc(((size_t)BUFFER_SIZE + 1) * sizeof(char));
+	if (!buffer)
+		return (free(remain), remain = NULL, NULL);
+	byte_read = 1;
+	while (byte_read > 0 && ft_strchr(remain, '\n') == 0)
+	{
+		byte_read = read(fd, buffer, BUFFER_SIZE);
+		if (byte_read == -1)
+			return (free(remain), free(buffer), NULL);
+		buffer[byte_read] = '\0';
+		remain = ft_strjoin(remain, buffer);
 		if (!remain)
-			return(free(buffer),NULL);
-	}	
+			break ;
+	}
 	free(buffer);
 	buffer = NULL;
-	return(remain);
+	return (remain);
 }
-static char *get_line(char *remain)
+
+char	*ft_get_line(char *remain)
 {
-	char *new;
-	size_t len;
-	size_t i;
+	char	*line;
+	int		i;
+	int		len;
 
-	
-	len = 0;
 	i = 0;
-	// if (!remain)
-	// 	return (NULL);
-	while (remain[len]!='\0' && remain[len]!='\n')
-		len++;
-	if (remain[len]=='\n')
-		len++;
-	new = malloc(sizeof(char) *(len + 1));
-	if (!new)
-		return(NULL);
-	while (i < len)
-	{
-		new[i] = remain[i];
-		i++;
-	}
-	new[i]='\0';
-	// free(remain);
-	return (new);
-}
-static char *new_remain(char *remain)
-{
-
-	char *new;
-	size_t len;
-	size_t i;
-
 	len = 0;
-	i = 0;
-	if (!remain)
-		return (NULL);
-	while (remain[len] != '\0' && remain[len]!='\n')
+	while (remain[len] != '\n' && remain[len] != '\0')
 		len++;
 	if (remain[len] == '\n')
 		len++;
-	new = ft_strdup(remain + len);
-	if (!new)
-		return (free(remain), remain = NULL, NULL);
-	free(remain);
-	remain = NULL;
-	return(new);
+	line = (char *)malloc((len + 1) * sizeof(char));
+	if (!line)
+		return (NULL);
+	while (i < len)
+	{
+		line[i] = remain[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
 }
 
-
-char *get_next_line(int fd)
+char	*ft_remove_line(char *remain)
 {
-	static char *remain;
-	char *line;
-	
+	char	*str;
+	int		i;
+	int		len;
+
+	i = 0;
+	len = 0;
+	if (!remain[len])
+	{
+		free(remain);
+		remain = NULL;
+		return (NULL);
+	}
+	while (remain[len] != '\n' && remain[len] != '\0')
+		len++;
+	if (remain[len] == '\n')
+		len++;
+	str = (char *)malloc(((ft_strlen(remain + len)) + 1) * sizeof(char));
+	if (!str)
+		return (free(remain), remain = NULL, NULL);
+	while (remain[len] != '\0')
+		str[i++] = remain[len++];
+	str[i] = '\0';
+	free(remain);
+	remain = NULL;
+	return (str);
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*remain;
+	char		*line;
+
 	if (fd < 0 || BUFFER_SIZE < 0)
-		return(NULL);
+		return (NULL);
 	if (!remain)
 		remain = ft_strdup("");
 	if (!remain)
-		return(NULL);
-	remain = read_join(fd,remain);
-	if (!remain || !remain[0])
-		return(free(remain),remain = NULL,NULL);
-	line = get_line(remain);
-	if (!line)
-		return (free(remain),remain = NULL,NULL);
-	remain = new_remain(remain);
+		return (NULL);
+	remain = ft_read_file(fd, remain);
 	if (!remain)
-		return(NULL);
+		return (NULL);
+	if (remain[0] == '\0')
+	{
+		free(remain);
+		remain = NULL;
+		return (NULL);
+	}
+	line = ft_get_line(remain);
+	if (!line || line[0] == '\0')
+		return (free(remain), remain = NULL, NULL);
+	remain = ft_remove_line(remain);
 	return (line);
- }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// int main()
-// {
-// 	int fd = open("txt.txt",O_RDONLY);
-// 	char *ptr=get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// 	get_next_line(fd);
-// // 	get_next_line(fd);
-// // 	// free(ptr);
-// // 	// system("leaks a.out");
-// }	
-
-
-
-
-
-
-// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	// printf("%s\n",get_next_line(fd));
-	
+}
