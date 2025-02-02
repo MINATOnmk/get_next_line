@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/01 00:25:51 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/12/08 15:59:20 by mboulagh         ###   ########.fr       */
+/*   Created: 2025/01/29 05:00:12 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/01/29 05:45:48 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,5 @@ char	*ft_strchr(char *str, char c);
 int		ft_strlen(char *str);
 char	*ft_strjoin(char *remain, char *buffer);
 char	*ft_strdup(char *str);
-char	*ft_read_file(int fd, char *remain);
-char	*ft_get_line(char *remain);
-char	*ft_remove_line(char *remain);
 
 #endif

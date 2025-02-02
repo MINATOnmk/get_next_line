@@ -5,81 +5,89 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/01 00:32:16 by mboulagh          #+#    #+#             */
-/*   Updated: 2024/12/08 16:12:22 by mboulagh         ###   ########.fr       */
+/*   Created: 2025/01/29 04:57:29 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/01/29 05:47:12 by mboulagh         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_strchr(char *str, char c)
+int	ft_strlen(char *s)
 {
 	int	i;
 
-	i = 0;
-	while (str[i] != '\0')
-	{
-		if (str[i] == c)
-			return (&str[i]);
-		i++;
-	}
-	return (0);
-}
-
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	if (!str)
+	if (!s)
 		return (0);
-	while (str[i] != '\0')
+	i = 0;
+	while (s[i])
 		i++;
 	return (i);
 }
 
-char	*ft_strjoin(char *remain, char *buffer)
+char	*ft_strdup( char *s1)
 {
-	char	*str;
-	int		s2_len;
-	int		i;
-	int		j;
+	char		*ptr;
+	size_t		len;
+	size_t		i;
 
-	s2_len = ft_strlen(buffer);
+	len = ft_strlen(s1);
 	i = 0;
-	j = 0;
-	str = (char *)malloc((ft_strlen(remain) + s2_len + 1) * sizeof(char));
-	if (!str)
-		return (free(remain), remain = NULL, NULL);
-	while (remain[i] != '\0')
-	{
-		str[i] = remain[i];
-		i++;
-	}
-	while (buffer[j] != '\0')
-		str[i++] = buffer[j++];
-	str[i] = '\0';
-	free(remain);
-	remain = NULL;
-	return (str);
-}
-
-char	*ft_strdup(char *str)
-{
-	char	*new_str;
-	int		i;
-	int		len;
-
-	len = ft_strlen(str);
-	i = 0;
-	new_str = (char *)malloc((len + 1) * sizeof(char));
-	if (!new_str)
+	ptr = (char *)malloc((len + 1) * sizeof(char));
+	if (!ptr)
 		return (NULL);
 	while (i < len)
 	{
-		new_str[i] = str[i];
+		ptr[i] = (char)s1[i];
 		i++;
 	}
-	new_str[i] = '\0';
-	return (new_str);
+	ptr[i] = '\0';
+	return ((char *)ptr);
+}
+
+char	*ft_strchr( char *str, char c)
+{
+	char			*ptr;
+	size_t			i;
+	size_t			len;
+
+	if (!str)
+		return (NULL);
+	len = ft_strlen(str);
+	ptr = (char *)str;
+	i = 0;
+	while (i <= len)
+	{
+		if (ptr[i] == (char)c)
+			return ((char *)&ptr[i]);
+		i++;
+	}
+	if (c == '\0')
+		return ((char *)(ptr + i));
+	return (NULL);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	char	*ptr;
+	int		i;
+	int		j;
+
+	i = 0;
+	j = 0;
+	ptr = (char *)malloc(ft_strlen(s1)+ft_strlen(s2) + 1);
+	if (!ptr)
+		return (free(s1), s1 = NULL, NULL);
+	while (s1[i] != '\0')
+	{
+		ptr[i] = s1[i];
+		i++;
+	}
+	while (s2[j] != '\0')
+	{
+		ptr[i] = s2[j];
+		i++;
+		j++;
+	}
+	ptr[i] = '\0';
+	return (free(s1), s1 = NULL, ptr);
 }
